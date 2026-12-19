@@ -1,0 +1,17 @@
+# Crear:  k3d cluster create --config cluster.yaml
+# Borrar: k3d cluster delete lab
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: lab
+servers: 1 # plano de control
+agents: 2 # nodos de trabajo
+image: rancher/k3s:v1.35.5-k3s1
+kubeAPI:
+  hostIP: "127.0.0.1"
+  hostPort: "6550"
+ports:
+  # http://localhost:8080 -> puerto 80 del ingress (Traefik)
+  - port: 127.0.0.1:8080:80
+    nodeFilters:
+      - loadbalancer

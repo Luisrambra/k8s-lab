@@ -1,0 +1,19 @@
+# Argo CD para el laboratorio local. Web: http://argocd.localhost:8080
+global:
+  domain: argocd.localhost
+
+configs:
+  params:
+    # Sin TLS: valido solo aqui, porque el puerto escucha unicamente en 127.0.0.1
+    server.insecure: true
+
+server:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+
+# Desactivados para ahorrar memoria: inicio de sesion unico y avisos
+dex:
+  enabled: false
+notifications:
+  enabled: false
