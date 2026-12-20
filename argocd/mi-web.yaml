@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/Luisrambra/k8s-lab.git
     targetRevision: main
-    path: /home/frodo/k8s-lab           # carpeta del repositorio con tus YAML
+    path: mi-web           # carpeta del repositorio con tus YAML
   destination:
     server: https://kubernetes.default.svc
     namespace: practica      # dónde vive tu aplicación
